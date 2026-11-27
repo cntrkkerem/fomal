@@ -17,7 +17,9 @@ try {
 
     $db->exec($sql);
 
-    $count = $db->query("SELECT COUNT(*) FROM bikes")->fetchColumn();
+    $countStmt = $db->prepare("SELECT COUNT(*) FROM bikes");
+    $countStmt->execute();
+    $count = $countStmt->fetchColumn();
 
     if ($count == 0) {
 
